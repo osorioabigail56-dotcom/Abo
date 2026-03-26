@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Leo ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Courier+Prime&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: #f5e6c8;
+}
+
+.paper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #f5e6c8 60%, #e0c097);
+}
+
+.envelope {
+    position: absolute;
+    width: 260px;
+    height: 180px;
+    background: #8b0000;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    max-width: 520px;
+    background: #fffaf0;
+    padding: 20px;
+    border-radius: 10px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: 0.6s;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+}
+
+.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+}
+
+button {
+    background: #8b0000;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    margin: 6px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.final {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    color: white;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.success {
+    position: absolute;
+    top: 20%;
+    width: 100%;
+    text-align: center;
+    font-size: 22px;
+    color: #fff;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="paper"></div>
+
+<div class="envelope" onclick="openLetter()"></div>
+
+<div class="letter" id="letter">
+    <h2>Para ti, Leo ❤️</h2>
+    <p id="text"></p>
+
+    <button onclick="explodeHearts()">💖 Sorpresa</button>
+    <button onclick="toggleMusic()">🎵 Música</button>
+    <button onclick="showFinal()">💍 Tengo algo que preguntarte...</button>
+</div>
+
+<div class="final" id="final">
+    <h1>¿Quieres seguir escribiendo esta historia conmigo? 💍❤️</h1>
+    <button onclick="yes()">Sí 💖</button>
+    <button id="noBtn" onclick="moveButton()">No 😜</button>
+</div>
+
+<div class="success" id="successMsg">
+💖 Sabía que dirías que sí... Te amo muchísimo, Leo 💖
+</div>
+
+<audio id="music" loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/CanonInD.wav">
+</audio>
+
+<script>
+let messageParts = [
+"Mi Leo lindo, desde que conteste esa historia y empece a conocerte me gustas mas y mas...",
+"No hay dia que no piense en ti y espero que este amor pueda escalar mas allá.",
+"Pongo mi corazón en tus manos.",
+"Quiero cuidarte y amarte el tiempo que tu quieras y me permitas.",
+"Eres un encanto de hombre...",
+"Te amo mi corazón de melón 💘"
+];
+
+let index = 0;
+let started = false;
+
+function typeWriter() {
+    if (index < messageParts.length) {
+        document.getElementById("text").innerHTML += messageParts[index] + "<br><br>";
+        index++;
+        setTimeout(typeWriter, 600);
+    }
+}
+
+function openLetter() {
+    document.getElementById("letter").classList.add("show");
+    if (!started) {
+        started = true;
+        document.getElementById("text").innerHTML = "";
+        typeWriter();
+    }
+}
+
+/* Corazones */
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.style.position = "absolute";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100%";
+
+    heart.animate([
+        { transform: "translateY(0)" },
+        { transform: "translateY(-110vh)" }
+    ], { duration: 5000 });
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}, 700);
+
+/* Explosión */
+function explodeHearts() {
+    for (let i = 0; i < 25; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "absolute";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        let x = (Math.random() - 0.5) * 400;
+        let y = (Math.random() - 0.5) * 400;
+
+        heart.animate([
+            { transform: "translate(0,0)" },
+            { transform: `translate(${x}px, ${y}px)` }
+        ], { duration: 800 });
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 800);
+    }
+}
+
+/* Música */
+let music = document.getElementById("music");
+function toggleMusic() {
+    music.play().catch(() => {});
+}
+
+/* Pantalla final */
+function showFinal() {
+    document.getElementById("final").style.display = "flex";
+}
+
+/* Botón no */
+function moveButton() {
+    let btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * 70 + "%";
+    btn.style.left = Math.random() * 70 + "%";
+}
+
+/* Control para evitar múltiples clics */
+let alreadyClicked = false;
+
+/* FINAL PERFECTO */
+function yes() {
+    if (alreadyClicked) return;
+    alreadyClicked = true;
+
+    document.getElementById("successMsg").style.display = "block";
+
+    if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200, 100, 400]);
+    }
+
+    for (let i = 0; i < 60; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "absolute";
+        heart.style.left = "50%";
+        heart.style.top = "
